@@ -1,0 +1,23 @@
+/* The main outer shell of the calculator */
+.calculator-box {
+    border: 3px solid #1b1b1b;       /* Dark, thick border */
+    border-radius: 8px;              /* Rounded corners for the body */
+    background-color: #2f3640;       /* Dark retro plastic backing */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); /* Soft shadow underneath */
+}
+
+/* The display screen border modifications */
+.calculator-screen {
+    background-color: #dcdde1;       /* Cool retro grey screen background */
+    border: 2px solid #718093;       /* Inset screen border border */
+    border-radius: 4px;              /* Soft screen corners */
+    color: #2f3640;                  /* Dark gray text digit colors */
+    font-family: 'Courier New', Courier, monospace; /* Digital font look */
+    font-weight: bold;
+}
+
+/* Give standard buttons a consistent look inside our grid */
+lightning-button {
+    display: block;
+    border: 1px solid transparent;
+}

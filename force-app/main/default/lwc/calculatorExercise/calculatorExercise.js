@@ -1,14 +1,13 @@
-import { LightningElement } from 'lwc';
+import { LightningElement, track } from 'lwc';
 
-export default class CalculatorExercise extends LightningElement {
+export default class SimpleCalculator extends LightningElement {
+    @track displayValue = '0'; 
     
-    // Global variables to store our math steps
     storedNumber = '';
     currentOperator = '';
     isWaitingForSecondNumber = false;
 
-    // --- NUMBER BUTTON HANDLERS ---
-    // A bit manual, but super easy to read and trace!
+    // --- BUTTON MAPPINGS ---
     handle0() { this.appendNumber('0'); }
     handle1() { this.appendNumber('1'); }
     handle2() { this.appendNumber('2'); }
@@ -20,30 +19,29 @@ export default class CalculatorExercise extends LightningElement {
     handle8() { this.appendNumber('8'); }
     handle9() { this.appendNumber('9'); }
 
-    // Helper logic to add numbers together on the screen text string
     appendNumber(numberStr) {
-        if (this.displayValue === '0' || this.isWaitingForSecondNumber) {
+        // If screen says '0' or we just clicked an operator (+,-,*,/), overwrite the screen
+        if (this.displayValue === '0' || this.isWaitingForSecondNumber === true) {
             this.displayValue = numberStr;
-            this.isWaitingForSecondNumber = false; // Reset tracking flag
+            this.isWaitingForSecondNumber = false; 
         } else {
+            // Otherwise, combine strings side-by-side (ex: '7' + '5' becomes '75')
             this.displayValue = this.displayValue + numberStr;
         }
     }
 
-    // --- OPERATOR BUTTON HANDLERS ---
+    // --- OPERATORS ---
     handleAdd() { this.selectOperator('+'); }
     handleSubtract() { this.selectOperator('-'); }
     handleMultiply() { this.selectOperator('*'); }
     handleDivide() { this.selectOperator('/'); }
 
     selectOperator(operatorSymbol) {
-        // Save what's on screen so we can do math with it later
         this.storedNumber = this.displayValue;
         this.currentOperator = operatorSymbol;
-        this.isWaitingForSecondNumber = true; // Tells the next number click to clear the screen
+        this.isWaitingForSecondNumber = true; 
     }
 
-    // --- CLEAR BUTTON ---
     handleClear() {
         this.displayValue = '0';
         this.storedNumber = '';
@@ -51,18 +49,15 @@ export default class CalculatorExercise extends LightningElement {
         this.isWaitingForSecondNumber = false;
     }
 
-    // --- EQUALS BUTTON (The Math Machine) ---
     handleEquals() {
         if (!this.currentOperator || !this.storedNumber) {
-            return; // Nothing to calculate yet
+            return; 
         }
 
-        // Convert string text to actual numbers we can compute
         let firstNumber = parseFloat(this.storedNumber);
         let secondNumber = parseFloat(this.displayValue);
         let finalResult = 0;
 
-        // Run the math based on what operator they clicked
         switch (this.currentOperator) {
             case '+':
                 finalResult = firstNumber + secondNumber;
@@ -75,7 +70,7 @@ export default class CalculatorExercise extends LightningElement {
                 break;
             case '/':
                 if (secondNumber === 0) {
-                    this.displayValue = 'Error'; // Can't divide by zero!
+                    this.displayValue = 'Error';
                     return;
                 }
                 finalResult = firstNumber / secondNumber;
@@ -84,7 +79,6 @@ export default class CalculatorExercise extends LightningElement {
                 return;
         }
 
-        // Output answer back to screen and reset state values
         this.displayValue = String(finalResult);
         this.storedNumber = '';
         this.currentOperator = '';
