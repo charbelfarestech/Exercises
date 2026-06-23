@@ -1,0 +1,35 @@
+<template>
+    <lightning-card title="Employee Manager" icon-name="standard:team_member">
+        <div class="slds-p-around_medium" style="max-width: 450px; margin: 0 auto;">
+            
+            <div class="slds-box slds-theme_default slds-m-bottom_large" style="border: 1px solid #d8dde6;">
+                <h3 class="slds-text-heading_small slds-m-bottom_small"><strong>Add New Employee</strong></h3>
+                
+                <lightning-input label="Employee Name" value={inputName} onchange={handleNameChange} class="slds-m-bottom_x-small"></lightning-input>
+                <lightning-input label="Age" type="number" value={inputAge} onchange={handleAgeChange} class="slds-m-bottom_x-small"></lightning-input>
+                <lightning-input label="Email" type="email" value={inputEmail} onchange={handleEmailChange} class="slds-m-bottom_medium"></lightning-input>
+                
+                <lightning-button label="Add Employee" variant="brand" onclick={handleAddEmployee} class="slds-size_full"></lightning-button>
+            </div>
+
+            <div class="slds-box slds-theme_shade" style="border: 1px solid #d8dde6;">
+                <h3 class="slds-text-heading_small slds-m-bottom_small"><strong>Employee List</strong></h3>
+                
+                <template if:false={hasEmployees}>
+                    <p class="slds-text-color_weak slds-p-around_small">No employees added to the list yet.</p>
+                </template>
+
+                <ul class="slds-has-dividers_bottom-space">
+                    <template for:each={employeeList} for:item="emp">
+                        <li key={emp.id} class="slds-item slds-p-vertical_small">
+                            <div><strong>Name:</strong> {emp.name}</div>
+                            <div><strong>Age:</strong> {emp.age}</div>
+                            <div><strong>Email:</strong> {emp.email}</div>
+                        </li>
+                    </template>
+                </ul>
+            </div>
+
+        </div>
+    </lightning-card>
+</template>
