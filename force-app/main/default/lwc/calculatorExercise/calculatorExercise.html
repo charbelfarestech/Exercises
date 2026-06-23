@@ -1,0 +1,48 @@
+<template>
+    <lightning-card title="My College Calculator Assignment" icon-name="custom:custom13">
+        
+        <div class="slds-p-around_medium calculator-box" style="max-width: 320px; margin: 0 auto;">
+            
+            <div class="slds-m-bottom_small slds-p-around_small calculator-screen" 
+                 style="text-align: right; font-size: 1.8rem; min-height: 60px;">
+                {displayValue}
+            </div>
+
+            <div class="slds-grid slds-m-bottom_small">
+                <div class="slds-col slds-size_3-of-4 slds-p-right_xx-small">
+                    <lightning-button label="Clear" variant="destructive" onclick={handleClear} class="slds-size_full"></lightning-button>
+                </div>
+                <div class="slds-col slds-size_1-of-4">
+                    <lightning-button label="/" variant="brand" onclick={handleDivide} class="slds-size_full"></lightning-button>
+                </div>
+            </div>
+
+            <div class="slds-grid slds-m-bottom_small">
+                <div class="slds-col slds-size_1-of-4 slds-p-right_xx-small"><lightning-button label="7" onclick={handle7} class="slds-size_full"></lightning-button></div>
+                <div class="slds-col slds-size_1-of-4 slds-p-right_xx-small"><lightning-button label="8" onclick={handle8} class="slds-size_full"></lightning-button></div>
+                <div class="slds-col slds-size_1-of-4 slds-p-right_xx-small"><lightning-button label="9" onclick={handle9} class="slds-size_full"></lightning-button></div>
+                <div class="slds-col slds-size_1-of-4"><lightning-button label="*" variant="brand" onclick={handleMultiply} class="slds-size_full"></lightning-button></div>
+            </div>
+
+            <div class="slds-grid slds-m-bottom_small">
+                <div class="slds-col slds-size_1-of-4 slds-p-right_xx-small"><lightning-button label="4" onclick={handle4} class="slds-size_full"></lightning-button></div>
+                <div class="slds-col slds-size_1-of-4 slds-p-right_xx-small"><lightning-button label="5" onclick={handle5} class="slds-size_full"></lightning-button></div>
+                <div class="slds-col slds-size_1-of-4 slds-p-right_xx-small"><lightning-button label="6" onclick={handle6} class="slds-size_full"></lightning-button></div>
+                <div class="slds-col slds-size_1-of-4"><lightning-button label="-" variant="brand" onclick={handleSubtract} class="slds-size_full"></lightning-button></div>
+            </div>
+
+            <div class="slds-grid slds-m-bottom_small">
+                <div class="slds-col slds-size_1-of-4 slds-p-right_xx-small"><lightning-button label="1" onclick={handle1} class="slds-size_full"></lightning-button></div>
+                <div class="slds-col slds-size_1-of-4 slds-p-right_xx-small"><lightning-button label="2" onclick={handle2} class="slds-size_full"></lightning-button></div>
+                <div class="slds-col slds-size_1-of-4 slds-p-right_xx-small"><lightning-button label="3" onclick={handle3} class="slds-size_full"></lightning-button></div>
+                <div class="slds-col slds-size_1-of-4"><lightning-button label="+" variant="brand" onclick={handleAdd} class="slds-size_full"></lightning-button></div>
+            </div>
+
+            <div class="slds-grid">
+                <div class="slds-col slds-size_3-of-4 slds-p-right_xx-small"><lightning-button label="0" onclick={handle0} class="slds-size_full"></lightning-button></div>
+                <div class="slds-col slds-size_1-of-4"><lightning-button label="=" variant="success" onclick={handleEquals} class="slds-size_full"></lightning-button></div>
+            </div>
+
+        </div>
+    </lightning-card>
+</template>
