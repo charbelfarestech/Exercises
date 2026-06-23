@@ -57,4 +57,18 @@ export default class EmployeeManager extends LightningElement {
     get hasEmployees() {
         return this.employeeList.length > 0;
     }
+
+        handleDeleteEmployee(event) {
+    // 1. Find out the ID of the employee card that was clicked
+    // We use parseInt because HTML attributes are always strings, but our ID is a number!
+    let targetId = parseInt(event.target.dataset.id);
+
+    // 2. Filter the array list
+    // This says: "Keep every employee whose ID does NOT match the targetId we want to delete"
+    this.employeeList = this.employeeList.filter(function(emp) {
+        return emp.id !== targetId;
+    });
+}
+
+
 }

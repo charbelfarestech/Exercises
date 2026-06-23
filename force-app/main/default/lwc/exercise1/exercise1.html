@@ -20,14 +20,27 @@
                 </template>
 
                 <ul class="slds-has-dividers_bottom-space">
-                    <template for:each={employeeList} for:item="emp">
-                        <li key={emp.id} class="slds-item slds-p-vertical_small">
-                            <div><strong>Name:</strong> {emp.name}</div>
-                            <div><strong>Age:</strong> {emp.age}</div>
-                            <div><strong>Email:</strong> {emp.email}</div>
-                        </li>
-                    </template>
-                </ul>
+    <template for:each={employeeList} for:item="emp">
+        <li key={emp.id} class="slds-item slds-p-vertical_small">
+            <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                <div>
+                    <div><strong>Name:</strong> {emp.name}</div>
+                    <div><strong>Age:</strong> {emp.age}</div>
+                    <div><strong>Email:</strong> {emp.email}</div>
+                </div>
+                <div>
+                    <lightning-button 
+                        label="Delete" 
+                        variant="destructive" 
+                        icon-name="utility:delete"
+                        data-id={emp.id} 
+                        onclick={handleDeleteEmployee}>
+                    </lightning-button>
+                </div>
+            </div>
+        </li>
+    </template>
+</ul>
             </div>
 
         </div>
