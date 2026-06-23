@@ -42,7 +42,7 @@ export default class CvPortfolio extends LightningElement {
         
         education: [
             { degree: 'B.S. in Computer Science', school: 'USEK', year: '2022-2025' },
-            { degree: 'Lebanese AScientific Baccalaureate', school: 'Champville', year: '2007-2022' }
+            { degree: 'Lebanese Scientific Baccalaureate', school: 'Champville', year: '2007-2022' }
         ],
         
         certifications: [
