@@ -1,0 +1,78 @@
+<template>
+    <lightning-card title="Chabrel Fares">
+        <div class="slds-p-around_medium">
+            
+            <section class="slds-m-bottom_large">
+                <h2 class="slds-text-heading_medium slds-border_bottom slds-p-bottom_x-small slds-m-bottom_small">
+                    <strong>PROFESSIONAL SUMMARY</strong>
+                </h2>
+                <p class="slds-text-body_regular">{cvData.summary}</p>
+            </section>
+
+            <section class="slds-m-bottom_large">
+                <h2 class="slds-text-heading_medium slds-border_bottom slds-p-bottom_x-small slds-m-bottom_small">
+                    <strong>TECHNICAL SKILLS</strong>
+                </h2>
+                <template for:each={cvData.skills} for:item="skill">
+                    <div key={skill.category} class="slds-m-bottom_x-small">
+                        <strong>{skill.category}:</strong> <span>{skill.items}</span>
+                    </div>
+                </template>
+            </section>
+
+            <section class="slds-m-bottom_large">
+                <h2 class="slds-text-heading_medium slds-border_bottom slds-p-bottom_x-small slds-m-bottom_small">
+                    <strong>PROFESSIONAL EXPERIENCE</strong>
+                </h2>
+                <template for:each={cvData.experience} for:item="job">
+                    <div key={job.role} class="slds-m-bottom_medium">
+                        <div class="slds-grid slds-wrap slds-grid_align-spread">
+                            <span class="slds-text-title_bold">{job.role} — {job.company}</span>
+                            <span class="slds-text-color_weak">{job.duration}</span>
+                        </div>
+                        <ul class="slds-list_dotted slds-m-top_x-small">
+                            <template for:each={job.bullets} for:item="bullet">
+                                <li key={bullet}>{bullet}</li>
+                            </template>
+                        </ul>
+                    </div>
+                </template>
+            </section>
+
+            <section class="slds-m-bottom_large">
+                <h2 class="slds-text-heading_medium slds-border_bottom slds-p-bottom_x-small slds-m-bottom_small">
+                    <strong>EDUCATION</strong>
+                </h2>
+                <template for:each={cvData.education} for:item="edu">
+                    <div key={edu.degree} class="slds-grid slds-wrap slds-grid_align-spread slds-m-bottom_x-small">
+                        <span><strong>{edu.degree}</strong>, {edu.school}</span>
+                        <span class="slds-text-color_weak">{edu.year}</span>
+                    </div>
+                </template>
+            </section>
+
+            <section class="slds-m-bottom_large">
+                <h2 class="slds-text-heading_medium slds-border_bottom slds-p-bottom_x-small slds-m-bottom_small">
+                    <strong>CERTIFICATIONS AND AWARDS</strong>
+                </h2>
+                <ul class="slds-list_dotted">
+                    <template for:each={cvData.certifications} for:item="cert">
+                        <li key={cert}>{cert}</li>
+                    </template>
+                </ul>
+            </section>
+
+            <section class="slds-m-bottom_large">
+                <h2 class="slds-text-heading_medium slds-border_bottom slds-p-bottom_x-small slds-m-bottom_small">
+                    <strong>LANGUAGES</strong>
+                </h2>
+                <ul class="slds-list_inline">
+                    <template for:each={cvData.languages} for:item="lang">
+                        <li key={lang} class="slds-item slds-m-right_medium">✓ {lang}</li>
+                    </template>
+                </ul>
+            </section>
+
+        </div>
+    </lightning-card>
+</template>
