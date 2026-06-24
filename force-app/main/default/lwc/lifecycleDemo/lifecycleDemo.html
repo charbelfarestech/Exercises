@@ -1,0 +1,23 @@
+<template>
+    <lightning-card title="Lifecycle Demo">
+        <div>
+            
+            <p>Current Count: {counterValue}</p>
+            
+           
+            <div class="slds-m-bottom_medium">
+                <lightning-button label="Increment Counter" onclick={handleIncrement} ></lightning-button>
+                    
+                
+                <lightning-button label="Show/Hide Message" onclick={handleToggleMessage}>
+                </lightning-button>
+            </div>
+
+            <template if:true={isMessageVisible}>
+                <div class="slds-box slds-theme_success slds-theme_alert-texture">
+                    <p>Hello LWC!</p>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>
