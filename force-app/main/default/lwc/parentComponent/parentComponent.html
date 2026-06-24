@@ -1,0 +1,15 @@
+<template>
+    
+      
+    <lightning-card title="Child toParent Communication">
+        <div>
+            <p>
+                Value Received from Child: {valueFromChild}
+            </p>
+
+            
+            <c-child-component onvaluechange={handleChildEvent}></c-child-component>
+        </div>
+    </lightning-card>
+</template>
+
